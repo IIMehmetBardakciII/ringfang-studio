@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Montserrat, Bebas_Neue } from "next/font/google";
 import "./globals.css";
+import NoiseFilter from "./components/NoiseFilter";
+import ReactLenis from "@/lib/lenis";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Montserrat fontu (farklı ağırlıklar için weight ekleyebilirsin)
+const montserrat = Montserrat({
   subsets: ["latin"],
+  variable: "--font-montserrat", // CSS değişken adı
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Bebas Neue (tek weight olduğu için sadece subsets veriyoruz)
+const bebas = Bebas_Neue({
   subsets: ["latin"],
+  weight: "400", // zorunlu çünkü tek seçeneği var
+  variable: "--font-bebas",
 });
 
 export const metadata: Metadata = {
@@ -24,11 +30,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+      <ReactLenis >
+      <body className={`${montserrat.variable} ${bebas.variable} antialiased `}>
+        <NoiseFilter/>
+        {children}</body>
+        </ReactLenis>
     </html>
   );
 }

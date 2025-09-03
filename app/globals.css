@@ -1,26 +1,297 @@
-@import "tailwindcss";
+/* @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');@import "tailwindcss"; */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
 
+@import "tailwindcss";
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-bebas: 'Bebas Neue', sans-serif;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: #102426;
+  --color-secondary: #f2eadf;
+  --color-accent: #ff6f61;
+  --color-paragraph: rgba(242, 234, 223, 0.8);
+  --font-mont: var(--font-montserrat);
+  --font-bebas: var(--font-bebas);
+  --font-family: "Bebas Neue", sans-serif;
+  --spacing-desktop: 264px;
+  --spacing-tablet: 136px;
+  --spacing-mobile: 88px;
+
+  --breakpoint-l: 80rem; /*1280px*/
+  --breakpoint-sm: 46.5rem; /*744px*/
+}
+body {
+  background-color: var(--color-primary);
+  filter: url(#noiseFilter);
+  width: auto;
+  min-height: 100dvh;
 }
 
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
+} */
+
+@layer utilities {
+  .header1 {
+    @apply font-bebas  text-secondary l:text-[443.74px] l:tracking-[0.03em] l:leading-none  sm:text-[227.26px] text-[86.81px] leading-[1.2] tracking-normal;
+  }
+  .heroDescription {
+    @apply font-mont text-paragraph sm:text-[33.16px] text-[20.49px] leading-[1.2] tracking-normal;
+  }
+  .heroSubTitle {
+    @apply font-mont font-medium text-accent l:text-[53.65px] sm:text-[33.16px] text-[20.49px] leading-[1.2] tracking-normal;
+  }
+  .links {
+    @apply font-mont text-secondary text-[20.5px] leading-[1.2] tracking-normal;
+  }
+  .links > span {
+    @apply font-mont text-secondary text-[20.5px] leading-[1.2] tracking-normal capitalize;
+  }
+  .sectionTitle {
+    @apply text-secondary font-bebas sm:text-[140.46px] sm:leading-none text-[86.81px] leading-[1.2] tracking-normal;
+  }
+  .sectionTitleForHamburger {
+    @apply font-bebas text-primary sm:text-[86.81px] l:leading-[1.2] l:tracking-normal   leading-none tracking-normal text-[33.16px];
+  }
+  .sectionSubTitle {
+    @apply text-accent font-mont font-normal text-[20.49px] leading-[1.2] tracking-normal;
+  }
+  .paragraphMont {
+    @apply font-mont text-[20.5px] leading-[1.2] tracking-normal;
+  }
+  .h6Mont {
+    @apply font-mont text-[33.16px] leading-[1.2] tracking-normal max-sm:text-[20.5px];
+  }
+  .footerHeader {
+    @apply font-bebas text-secondary l:text-[420.3px] l:tracking-[0.03em] sm:text-[140.46px] sm:leading-none text-[86.81px] leading-[1.2] tracking-normal;
+  }
+  .footerMiddleText {
+    @apply font-bebas text-accent l:text-[86.81px] l:leading-[1.2] l:tracking-normal  sm:text-[53.65px] leading-none tracking-normal text-[33.16px];
+  }
+  .footerSocialMedia {
+    @apply font-mont font-semibold text-secondary text-[33.16px] leading-[1.2] tracking-normal;
+  }
+  .hamburgerSocialMedia {
+    @apply font-mont font-semibold text-primary text-[33.16px] leading-[1.2] tracking-normal;
+  }
+  .footerNavigationLinks {
+    @apply font-mont font-semibold text-secondary text-[53.65px] leading-[1.2] tracking-normal;
+  }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.hoverAnimation2 {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  width: auto;
+  cursor: pointer;
+}
+
+.hoverAnimation2 > span {
+  /* display: inline-block; */
+  transition: transform 0.3s ease-in-out;
+}
+
+.hoverAnimation2 > span:nth-child(1) {
+  position: relative;
+  z-index: 2;
+  /* color: var(--color-secondary); */
+}
+
+.hoverAnimation2 > span:not(:first-child) {
+
+  position: absolute;
+  left: 0;
+  top: 100%;
+  z-index: 1;
+  transform: translateY(0);
+  filter: blur(0.5px);
+  color: var(--color-accent);
+  text-transform: capitalize;
+}
+
+.hoverAnimation2:hover > span:nth-child(1) {
+  transform: translateY(-100%) scale(0.9);
+  filter: blur(0.5px);
+}
+
+.hoverAnimation2:hover > span:nth-child(2) {
+  transform: translateY(-100%);
+  filter: blur(0);
+}
+
+.hoverAnimation2:hover > span:nth-child(3) {
+  transform: translateY(-100%);
+  filter: blur(0);
+  transition-delay: 10ms;
+}
+
+.hoverAnimation2:hover > span:nth-child(4) {
+  transform: translateY(-100%);
+  filter: blur(0);
+  transition-delay: 20ms;
+}
+
+.hoverAnimation2:hover > span:nth-child(5) {
+  transform: translateY(-100%);
+  filter: blur(0);
+  transition-delay: 40ms;
+}
+
+/* SoundIcon */
+
+.waveIcon{
+   transform-origin: bottom ;
+  animation: waveAnimation 1s infinite ease-in-out;
+}
+.wave1 {
+  animation-delay: 0s;
+}
+.wave2 {
+  animation-delay: 0.2s;
+}
+.wave3 {
+  animation-delay: 0.4s;
+}
+
+@keyframes waveAnimation {
+    0%{transform: scaleY(0);}
+    50%{transform: scaleY(1);}
+    100%{transform: scaleY(0);}
+}
+
+
+/** CtaAnimation */
+.hoverAnimationWithIcon {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  width: auto;
+  cursor: pointer;
+}
+
+.hoverAnimationWithIcon > span {
+  /* display: inline-block; */
+  transition: transform 0.3s ease-in-out;
+}
+
+.hoverAnimationWithIcon > span:nth-child(1) {
+  position: relative;
+  z-index: 2;
+}
+
+.hoverAnimationWithIcon > span:nth-child(n+2) {
+  position: absolute;
+  left: 0;
+  top: 100%;        /* Container'ın hemen altında başlar */
+  z-index: 1;
+  transform: translateY(0);
+  filter: blur(0.5px);
+}
+.hoverAnimationWithIcon.hover-primary > span:nth-child(n+2) {
+  color: var(--color-primary);
+}
+
+.hoverAnimationWithIcon.hover-accent > span:nth-child(n+2) {
+  color: var(--color-accent);
+}
+
+
+.group:hover > .hoverAnimationWithIcon > span:nth-child(1) {
+  transform: translateY(-100%);
+  filter: blur(0.5px);
+  scale: 0.9;
+}
+
+.group:hover > .hoverAnimationWithIcon > span:nth-child(2) {
+  transform: translateY(-100%);
+  filter: blur(0);
+
+}
+
+.group:hover > .hoverAnimationWithIcon > span:nth-child(3) {
+  transform: translateY(-100%);
+  filter: blur(0);
+  transition-delay:10ms;
+
+}
+
+.group:hover > .hoverAnimationWithIcon > span:nth-child(4) {
+  transform: translateY(-100%);
+  filter: blur(0);
+  transition-delay: 20ms;
+
+}
+
+.group:hover > .hoverAnimationWithIcon > span:nth-child(5) {
+  transform: translateY(-100%);
+  filter: blur(0);
+  transition-delay:40ms;
+}
+
+
+.hoverAnimationWithIconImage{
+  @apply cursor-pointer  w-auto h-full  relative overflow-hidden
+}
+.hoverAnimationWithIconImage > img {
+  transition: all 0.3s ease-in-out;
+}
+.hoverAnimationWithIconImage > img:nth-child(1) {
+  position: relative;
+  z-index: 2;
+}
+
+.group:hover > .hoverAnimationWithIconImage > img:nth-child(1) {
+  transform: translateY(-100%) translateX(100%);
+  filter: blur(0.5px);
+  scale: 0.9;
+}
+
+.hoverAnimationWithIconImage > img:not(:first-child) {
+  position: absolute;
+  left: 0;
+  top: 0%;        /* Container'ın hemen altında başlar */
+  z-index: 1;
+  transform:translateX(-100%) translateY(100%);
+  filter: blur(0.5px);
+  color: var(--color-accent);
+}
+
+.group:hover > .hoverAnimationWithIconImage > img:nth-child(2) {
+  transform: translateX(0) translateY(0) ;
+  filter: blur(0);
+  transition-delay:0ms;
+}
+.group:hover > .hoverAnimationWithIconImage > img:nth-child(3) {
+  transform: translateX(0) translateY(0) ;
+  filter: blur(0);
+  transition-delay:10ms;
+}
+.group:hover > .hoverAnimationWithIconImage > img:nth-child(4) {
+  transform: translateX(0) translateY(0) ;
+  filter: blur(0);
+  transition-delay:20ms;
+}
+.group:hover > .hoverAnimationWithIconImage > img:nth-child(5) {
+  transform: translateX(0) translateY(0) ;
+  filter: blur(0);
+  transition-delay:40ms;
+}
+
+/*! CtaAnimation ending */
+
+
+/** HamburgerMenuOverlay start */
+.menuOverlay{
+  width: 100vw;
+  height: 100dvh;
+  position: absolute;
+  z-index: 10;
+  background-color: var(--color-secondary);
+  top: 0; left: 0;
+  clip-path: polygon(0% 0%, 100% 0, 100% 0%, 0% 0%);
 }
