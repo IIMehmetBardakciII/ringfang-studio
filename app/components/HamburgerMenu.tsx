@@ -10,7 +10,7 @@ import Button from "./Button";
 const HamburgerMenu = () => {
   const [isOpenHamburger, setIsOpenHamburger] = useState<boolean>(false);
   const menuRef = useRef<HTMLDivElement>(null);
-  let tl = useRef<gsap.core.Timeline | null>(null);
+  const tl = useRef<gsap.core.Timeline | null>(null);
 
   function clipPathAnimation(tl: gsap.core.Timeline, className: string) {
     const titles = document.querySelectorAll(`.${className}`);
@@ -119,7 +119,7 @@ const HamburgerMenu = () => {
             <p className="text-primary text-base font-light mt-8 ">
               Social Media
             </p>
-            <div className="text-primary flex gap-8 max-sm:flex-col max-sm:gap-2 ">
+            <div className="text-primary flex gap-8 max-sm:flex-col max-sm:gap-0 ">
               {["Spotify", "Instagram", "Linkedin", "Tiktok"].map(
                 (link: string, index: number) => {
                   return (
