@@ -18,7 +18,7 @@ const Navbar = () => {
         })}
       </div>
       <div className="w-[473px] h-[110px] max-l:w-[359px] max-l:h-[83.49] max-sm:w-[179.5px] max-sm:h-[41.74px]  relative">
-        <Image src={"/images/Logo.svg"} alt="Logo" fill />
+        <Image src={"/images/Logo.svg"} alt="Logo" fill priority />
       </div>
       <div className="flex gap-4 items-center justify-center">
         <SoundIcon />
