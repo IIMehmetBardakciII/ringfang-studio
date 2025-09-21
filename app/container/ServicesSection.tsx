@@ -52,7 +52,7 @@ const ServicesSection = () => {
         <div className="flex gap-4 w-full max-l:flex-col">
         <ImageTiltAnimation className="relative  w-1/2 max-l:w-full h-[408px] max-sm:h-[280px] ">
           <Image
-            src={"/images/service1.png"}
+            src={"/images/service1.webp"}
             alt="service1"
             fill
             className="object-cover absolute hover:brightness-110 hover:transition-all hover:ease-in-out duration-300"
@@ -63,7 +63,7 @@ const ServicesSection = () => {
         </ImageTiltAnimation>
         <ImageTiltAnimation className="relative w-1/2 h-[408px] max-l:w-full max-sm:h-[280px]">
           <Image
-            src={"/images/service2.png"}
+            src={"/images/service2.webp"}
             alt="service1"
             fill
             className="object-cover hover:brightness-110 hover:transition-all hover:ease-in-out duration-300"
@@ -75,7 +75,7 @@ const ServicesSection = () => {
       </div>
       <ImageTiltAnimation className="w-full h-[570px] max-l:h-[408px] relative max-sm:h-[280px]">
         <Image
-          src={"/images/service3.png"}
+          src={"/images/service3.webp"}
           alt="service1"
           fill
           className="object-cover absolute hover:brightness-110 hover:transition-all hover:ease-in-out duration-300"

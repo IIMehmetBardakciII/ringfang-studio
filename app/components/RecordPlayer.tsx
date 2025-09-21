@@ -15,10 +15,11 @@ const RecordPlayer = () => {
     <>
     <div className={`relative w-[574px] h-[574px] max-l:w-[243px] max-l:h-[243px] ${isPlay?"recordAnimation":""} `}>
       <Image
-        src={"/images/recordPlayer.png"}
+        src={"/images/recordPlayer.webp"}
         alt="recordPlayer"
         fill
         className={`object-cover `}
+        // loading="lazy" // nextjs default settings this spects
       />
     </div>
         <Image src={"/images/playIcon.svg"} alt="Play Icon" width={60} height={60} className="cursor-pointer" 
